@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Mane Brand — Premium Hair Extensions</title>
+  <meta name="description" content="The Mane Brand — luxury human hair extensions. Shop clip-in, tape-in, nano and weft extensions in a wide range of shades."/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --taupe: #a89b8c;
+      --taupe-light: #d4ccc4;
+      --taupe-pale: #f2eeea;
+      --taupe-dark: #7a6e63;
+      --bg: #faf8f6;
+      --black: #1a1613;
+      --text: #2d2520;
+      --muted: #7a6e63;
+      --white: #ffffff;
+      --border: #e8e2db;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding: 0 48px; display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo img { height: 48px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 13px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--taupe); }
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .nav-icon-btn { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--text); transition: color 0.2s; }
+    .nav-icon-btn:hover { color: var(--taupe); }
+    .nav-cta { background: var(--black); color: var(--white); padding: 11px 24px; font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--taupe-dark); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+    .hamburger span { width: 24px; height: 1.5px; background: var(--text); display: block; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announcement { background: var(--black); color: var(--white); text-align: center; padding: 10px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 90vh; display: flex; align-items: center;
+      background: var(--taupe-pale); overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(135deg, #f5f0eb 0%, #ede6de 40%, #d4ccc4 100%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; z-index: 1; opacity: 0.04;
+      background-image: repeating-linear-gradient(45deg, var(--taupe) 0, var(--taupe) 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+    .hero-content { position: relative; z-index: 2; padding: 80px 48px; max-width: 640px; }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--taupe); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--taupe); }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 8vw, 88px); font-weight: 300; line-height: 1.05; color: var(--black); margin-bottom: 24px; letter-spacing: -1px; }
+    .hero h1 em { font-style: italic; color: var(--taupe-dark); }
+    .hero p { font-size: 16px; color: var(--muted); line-height: 1.8; max-width: 420px; margin-bottom: 40px; font-weight: 300; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-dark { background: var(--black); color: var(--white); padding: 16px 40px; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: all 0.3s; display: inline-block; }
+    .btn-dark:hover { background: var(--taupe-dark); }
+    .btn-outline { background: transparent; color: var(--black); padding: 16px 40px; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border: 1px solid var(--black); transition: all 0.3s; display: inline-block; }
+    .btn-outline:hover { background: var(--black); color: var(--white); }
+    .hero-image-wrap { position: absolute; right: 0; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+    .hero-image-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #c8b9a8 0%, #b8a898 50%, #a89080 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-silhouette { font-size: 180px; opacity: 0.15; user-select: none; }
+
+    /* ── TRUST BAR ── */
+    .trust-bar { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 48px; display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    .trust-icon { font-size: 18px; }
+
+    /* ── SECTION COMMONS ── */
+    .section { padding: 100px 48px; }
+    .section-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--taupe); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--taupe); }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 56px); font-weight: 300; color: var(--black); line-height: 1.1; margin-bottom: 16px; }
+    .section-sub { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 480px; font-weight: 300; margin-bottom: 48px; }
+    .text-center { text-align: center; }
+    .text-center .section-label { justify-content: center; }
+    .text-center .section-label::before { display: none; }
+    .text-center .section-sub { margin: 0 auto 48px; }
+
+    /* ── PRODUCTS ── */
+    .products-section { background: var(--white); }
+    .products-wrap { max-width: 1200px; margin: 0 auto; }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .product-card { position: relative; overflow: hidden; cursor: pointer; background: var(--taupe-pale); }
+    .product-img { aspect-ratio: 3/4; overflow: hidden; position: relative; }
+    .product-img-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.5s; }
+    .product-card:hover .product-img-bg { transform: scale(1.04); }
+    .product-emoji { font-size: 80px; opacity: 0.4; }
+    .product-tag { position: absolute; top: 16px; left: 16px; background: var(--black); color: var(--white); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px; }
+    .product-body { padding: 20px 16px; background: var(--white); }
+    .product-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--black); margin-bottom: 4px; }
+    .product-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .product-price { font-size: 15px; font-weight: 500; color: var(--black); }
+    .product-price .from { font-size: 11px; color: var(--muted); font-weight: 400; margin-right: 4px; }
+    .product-shades { display: flex; gap: 6px; margin-top: 12px; }
+    .shade { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.5); cursor: pointer; transition: transform 0.2s; }
+    .shade:hover { transform: scale(1.2); }
+
+    /* ── HOW IT WORKS ── */
+    .how-section { background: var(--taupe-pale); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; max-width: 1100px; margin: 0 auto; }
+    .step { text-align: center; }
+    .step-num { font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 300; color: var(--taupe-light); line-height: 1; margin-bottom: 16px; }
+    .step-icon { font-size: 32px; margin-bottom: 16px; }
+    .step h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; margin-bottom: 10px; }
+    .step p { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+    /* ── SHADES ── */
+    .shades-section { background: var(--white); }
+    .shades-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; max-width: 1100px; margin: 0 auto; }
+    .shade-card { text-align: center; cursor: pointer; }
+    .shade-circle { width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 10px; border: 2px solid transparent; transition: all 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .shade-card:hover .shade-circle { transform: scale(1.1); border-color: var(--taupe); }
+    .shade-name { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; line-height: 1.3; }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      background: var(--black); color: var(--white); padding: 100px 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 100%;
+    }
+    .about-strip .section-label { color: var(--taupe-light); }
+    .about-strip .section-label::before { background: var(--taupe-light); }
+    .about-strip .section-title { color: var(--white); }
+    .about-strip .section-sub { color: rgba(255,255,255,0.6); margin-bottom: 32px; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .stat-item { }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: var(--taupe-light); line-height: 1; }
+    .stat-label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    .about-img-wrap { position: relative; }
+    .about-img-bg { background: linear-gradient(135deg, #3a2f28, #5c4a3e); border-radius: 0; aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center; }
+    .about-img-emoji { font-size: 120px; opacity: 0.2; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { background: var(--taupe-pale); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1100px; margin: 0 auto; }
+    .review-card { background: var(--white); padding: 32px; }
+    .stars { color: #c9a96e; font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
+    .review-text { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; line-height: 1.6; color: var(--black); margin-bottom: 20px; font-style: italic; }
+    .review-author { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+    /* ── QUIZ CTA ── */
+    .quiz-section {
+      background: linear-gradient(135deg, var(--taupe) 0%, var(--taupe-dark) 100%);
+      padding: 100px 48px; text-align: center; color: var(--white);
+    }
+    .quiz-section .section-label { color: rgba(255,255,255,0.7); justify-content: center; }
+    .quiz-section .section-label::before { display: none; }
+    .quiz-section .section-title { color: var(--white); }
+    .quiz-section p { color: rgba(255,255,255,0.8); font-size: 16px; line-height: 1.8; max-width: 480px; margin: 0 auto 40px; font-weight: 300; }
+    .btn-white { background: var(--white); color: var(--black); padding: 16px 48px; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: all 0.3s; display: inline-block; }
+    .btn-white:hover { background: var(--taupe-pale); }
+
+    /* ── INSTAGRAM ── */
+    .instagram-section { background: var(--white); padding: 80px 48px; }
+    .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 1200px; margin: 0 auto 32px; }
+    .insta-item { aspect-ratio: 1; overflow: hidden; cursor: pointer; position: relative; }
+    .insta-bg { width: 100%; height: 100%; transition: transform 0.4s; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .insta-item:hover .insta-bg { transform: scale(1.05); }
+    .insta-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); opacity: 0; transition: opacity 0.3s; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; }
+    .insta-item:hover .insta-overlay { opacity: 1; }
+    .insta-handle { text-align: center; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter { background: var(--black); padding: 80px 48px; text-align: center; }
+    .newsletter h2 { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; color: var(--white); margin-bottom: 12px; }
+    .newsletter p { color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 32px; letter-spacing: 0.5px; }
+    .newsletter-form { display: flex; max-width: 440px; margin: 0 auto; gap: 0; }
+    .newsletter-input { flex: 1; padding: 16px 20px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-right: none; color: var(--white); font-size: 14px; font-family: 'Inter', sans-serif; outline: none; }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-btn { padding: 16px 28px; background: var(--taupe); color: var(--white); border: none; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; font-family: 'Inter', sans-serif; }
+    .newsletter-btn:hover { background: var(--taupe-dark); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.08); padding: 60px 48px 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; max-width: 1200px; margin: 0 auto 48px; }
+    .footer-logo img { height: 44px; margin-bottom: 16px; filter: brightness(0) invert(1); opacity: 0.7; }
+    .footer-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.8; max-width: 260px; }
+    .footer-social { display: flex; gap: 16px; margin-top: 24px; }
+    .social-btn { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 16px; color: rgba(255,255,255,0.5); text-decoration: none; transition: all 0.2s; }
+    .social-btn:hover { border-color: var(--taupe); color: var(--taupe); }
+    .footer-col h4 { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 20px; font-weight: 500; }
+    .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; margin-bottom: 12px; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; max-width: 1200px; margin: 0 auto; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .shades-grid { grid-template-columns: repeat(4, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .insta-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 24px; gap: 20px; z-index: 99; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .nav-cta { display: none; }
+      .hero { min-height: auto; padding: 60px 20px; }
+      .hero-image-wrap { display: none; }
+      .section { padding: 60px 20px; }
+      .trust-bar { padding: 20px; gap: 24px; }
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 1px; }
+      .shades-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .steps-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-strip { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+      .about-img-wrap { display: none; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .quiz-section { padding: 60px 20px; }
+      .insta-grid { grid-template-columns: repeat(3, 1fr); }
+      .instagram-section { padding: 60px 20px; }
+      .newsletter { padding: 60px 20px; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-btn { border: none; }
+      footer { padding: 40px 20px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 44px; }
+      .hero-btns { flex-direction: column; }
+      .shades-grid { grid-template-columns: repeat(4, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement">Free UK delivery on orders over £50 · Use code MANE10 for 10% off your first order</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><img src="logo.jpg" alt="The Mane Brand"/></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#shop">Shop</a>
+    <a href="#how">How It Works</a>
+    <a href="#shades">Shades</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" title="Search">🔍</button>
+    <button class="nav-icon-btn" title="Wishlist">🤍</button>
+    <button class="nav-icon-btn" title="Bag">🛍</button>
+    <a href="#shop" class="nav-cta">Shop Now</a>
+    <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Human Hair</div>
+    <h1>Your Hair,<br/><em>Elevated.</em></h1>
+    <p>Luxury 100% Remy human hair extensions, crafted for everyday wear. From subtle volume to dramatic length — find your perfect match.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn-dark">Shop Extensions</a>
+      <a href="#quiz" class="btn-outline">Find Your Shade</a>
+    </div>
+  </div>
+  <div class="hero-image-wrap">
+    <div class="hero-image-bg">
+      <span class="hero-silhouette">💇‍♀️</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">✦</span> 100% Remy Human Hair</div>
+  <div class="trust-item"><span class="trust-icon">✦</span> Ethically Sourced</div>
+  <div class="trust-item"><span class="trust-icon">✦</span> 30+ Shades Available</div>
+  <div class="trust-item"><span class="trust-icon">✦</span> Free UK Returns</div>
+  <div class="trust-item"><span class="trust-icon">✦</span> Colour Match Guarantee</div>
+</div>
+
+<!-- SHOP -->
+<section class="section products-section" id="shop">
+  <div class="products-wrap">
+    <div class="text-center" style="margin-bottom:48px;">
+      <div class="section-label">Collections</div>
+      <div class="section-title">Shop Extensions</div>
+      <div class="section-sub">All extensions are made from 100% Remy human hair — soft, natural, and long-lasting.</div>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-img-bg" style="background:linear-gradient(135deg,#e8ddd4,#c8b9a8);">
+            <span class="product-emoji">💇</span>
+          </div>
+          <div class="product-tag">Best Seller</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Clip-In Extensions</div>
+          <div class="product-sub">Instant volume & length</div>
+          <div class="product-price"><span class="from">From</span>£89</div>
+          <div class="product-shades">
+            <div class="shade" style="background:#1a0f0a;" title="Jet Black"></div>
+            <div class="shade" style="background:#3d2314;" title="Dark Brown"></div>
+            <div class="shade" style="background:#6b3f28;" title="Medium Brown"></div>
+            <div class="shade" style="background:#c4894a;" title="Caramel"></div>
+            <div class="shade" style="background:#e8c98a;" title="Blonde"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-img-bg" style="background:linear-gradient(135deg,#ddd4c8,#b8a898);">
+            <span class="product-emoji">✨</span>
+          </div>
+          <div class="product-tag">New In</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Tape-In Extensions</div>
+          <div class="product-sub">Seamless & semi-permanent</div>
+          <div class="product-price"><span class="from">From</span>£149</div>
+          <div class="product-shades">
+            <div class="shade" style="background:#1a0f0a;"></div>
+            <div class="shade" style="background:#3d2314;"></div>
+            <div class="shade" style="background:#8b5e3c;"></div>
+            <div class="shade" style="background:#d4a96a;"></div>
+            <div class="shade" style="background:#f5e0b8;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-img-bg" style="background:linear-gradient(135deg,#d4c4b4,#a89080);">
+            <span class="product-emoji">🌿</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Nano Ring Extensions</div>
+          <div class="product-sub">Natural & undetectable</div>
+          <div class="product-price"><span class="from">From</span>£199</div>
+          <div class="product-shades">
+            <div class="shade" style="background:#1a0f0a;"></div>
+            <div class="shade" style="background:#4a2c1a;"></div>
+            <div class="shade" style="background:#9e6840;"></div>
+            <div class="shade" style="background:#c9956a;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-img-bg" style="background:linear-gradient(135deg,#c8bdb4,#9c8e84);">
+            <span class="product-emoji">🎀</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Weft Extensions</div>
+          <div class="product-sub">Full & voluminous</div>
+          <div class="product-price"><span class="from">From</span>£129</div>
+          <div class="product-shades">
+            <div class="shade" style="background:#1a0f0a;"></div>
+            <div class="shade" style="background:#5a3520;"></div>
+            <div class="shade" style="background:#b87848;"></div>
+            <div class="shade" style="background:#e8c090;"></div>
+            <div class="shade" style="background:#f8f0e0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#" class="btn-outline">View Full Collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="text-center" style="margin-bottom:60px;">
+    <div class="section-label">Simple Process</div>
+    <div class="section-title">How It Works</div>
+    <div class="section-sub">Getting your dream hair has never been easier. Four simple steps to your perfect look.</div>
+  </div>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🎨</div>
+      <h3>Find Your Shade</h3>
+      <p>Use our free shade matching tool or order a complimentary colour swatch to find your perfect match before you buy.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">📏</div>
+      <h3>Choose Your Length</h3>
+      <p>From 14" to 24" — select the length that suits your lifestyle and the look you want to achieve.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">📦</div>
+      <h3>We Deliver</h3>
+      <p>Free UK delivery on orders over £50. Your extensions arrive beautifully packaged, ready to wear.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">💫</div>
+      <h3>Love Your Hair</h3>
+      <p>Style, wash, and wear just like your natural hair. Our extensions blend seamlessly for an undetectable finish.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHADES -->
+<section class="section shades-section" id="shades">
+  <div class="text-center" style="margin-bottom:48px;">
+    <div class="section-label">Colour Range</div>
+    <div class="section-title">30+ Shades</div>
+    <div class="section-sub">From deepest black to lightest platinum — every shade available in all extension types.</div>
+  </div>
+  <div class="shades-grid">
+    <div class="shade-card"><div class="shade-circle" style="background:#0d0806;"></div><div class="shade-name">Jet Black</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#1c1208;"></div><div class="shade-name">Off Black</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#2d1a0e;"></div><div class="shade-name">Darkest Brown</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#4a2c18;"></div><div class="shade-name">Dark Brown</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#6b3f24;"></div><div class="shade-name">Medium Brown</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#8b5430;"></div><div class="shade-name">Light Brown</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#a06838;"></div><div class="shade-name">Dark Caramel</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#c48248;"></div><div class="shade-name">Caramel</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#b86840;"></div><div class="shade-name">Auburn</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#8b3020;"></div><div class="shade-name">Rich Red</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#c89458;"></div><div class="shade-name">Warm Blonde</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#d4a868;"></div><div class="shade-name">Dark Blonde</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#e0bc7c;"></div><div class="shade-name">Medium Blonde</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#e8cc90;"></div><div class="shade-name">Honey Blonde</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#f0d8a0;"></div><div class="shade-name">Light Blonde</div></div>
+    <div class="shade-card"><div class="shade-circle" style="background:#f8eccc;"></div><div class="shade-name">Platinum</div></div>
+  </div>
+  <div style="text-align:center;margin-top:48px;">
+    <a href="#" class="btn-dark" style="margin-right:16px;">Order Free Swatches</a>
+    <a href="#quiz" class="btn-outline">Shade Match Quiz</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-strip" id="about">
+  <div>
+    <div class="section-label">Our Story</div>
+    <div class="section-title" style="color:var(--white);">Built for Women<br/>Who Want More</div>
+    <div class="section-sub">The Mane Brand was founded with one simple belief — every woman deserves to feel confident in her hair, every single day. We source only the finest 100% Remy human hair, ethically and transparently, and deliver it directly to you.</div>
+    <a href="#" class="btn-white">Our Story</a>
+    <div class="about-stats" style="margin-top:48px;">
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Remy Human Hair</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Shades Available</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Average Review</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5000+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-img-wrap">
+    <div class="about-img-bg">
+      <span class="about-img-emoji">💇‍♀️</span>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="section reviews-section" id="reviews">
+  <div class="text-center" style="margin-bottom:48px;">
+    <div class="section-label">Customer Love</div>
+    <div class="section-title">What Our Customers Say</div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"Absolutely obsessed with my clip-ins. The colour match was perfect and they blend so naturally into my hair — nobody can tell!"</div>
+      <div class="review-author">Sophie M. · Clip-In Extensions</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"I've tried so many brands and nothing comes close. The quality is incredible and they lasted over a year with proper care."</div>
+      <div class="review-author">Lauren T. · Tape-In Extensions</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"The free colour swatch service is a game changer. Got an exact match first time. Delivery was so fast and the packaging is beautiful."</div>
+      <div class="review-author">Emma R. · Nano Ring Extensions</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ CTA -->
+<section class="quiz-section" id="quiz">
+  <div class="section-label">Find Your Perfect Match</div>
+  <div class="section-title" style="color:var(--white);">Not Sure Which Shade?</div>
+  <p>Take our free 2-minute shade quiz and we'll recommend the perfect colour and extension type for your hair.</p>
+  <a href="#" class="btn-white">Take the Quiz →</a>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="instagram-section">
+  <div class="text-center" style="margin-bottom:32px;">
+    <div class="section-label" style="justify-content:center;">Social</div>
+    <div class="section-title">@themanebrand</div>
+  </div>
+  <div class="insta-grid">
+    <div class="insta-item"><div class="insta-bg" style="background:linear-gradient(135deg,#e8ddd4,#c8b4a0);">💇‍♀️</div><div class="insta-overlay">♡ 842</div></div>
+    <div class="insta-item"><div class="insta-bg" style="background:linear-gradient(135deg,#d4c8bc,#b0a090);">✨</div><div class="insta-overlay">♡ 1.2k</div></div>
+    <div class="insta-item"><div class="insta-bg" style="background:linear-gradient(135deg,#c8d4d0,#a8b8b4);">🌿</div><div class="insta-overlay">♡ 968</div></div>
+    <div class="insta-item"><div class="insta-bg" style="background:linear-gradient(135deg,#dcd4c4,#bcb0a0);">🎀</div><div class="insta-overlay">♡ 756</div></div>
+    <div class="insta-item"><div class="insta-bg" style="background:linear-gradient(135deg,#e4d8c8,#c4b0a0);">💫</div><div class="insta-overlay">♡ 1.4k</div></div>
+    <div class="insta-item"><div class="insta-bg" style="background:linear-gradient(135deg,#d0c8bc,#a89888);">🌸</div><div class="insta-overlay">♡ 893</div></div>
+  </div>
+  <div class="insta-handle">Follow us for daily inspiration</div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h2>Join The Mane Community</h2>
+  <p>Sign up for exclusive offers, hair tips, new shade launches and early access to sales.</p>
+  <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+    <input type="email" class="newsletter-input" placeholder="Your email address"/>
+    <button type="submit" class="newsletter-btn">Subscribe</button>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><img src="logo.jpg" alt="The Mane Brand"/></div>
+      <div class="footer-desc">Premium 100% Remy human hair extensions. Ethically sourced, beautifully crafted, delivered to your door.</div>
+      <div class="footer-social">
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">🎵</a>
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📌</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Clip-In Extensions</a>
+      <a href="#">Tape-In Extensions</a>
+      <a href="#">Nano Ring</a>
+      <a href="#">Weft Extensions</a>
+      <a href="#">Aftercare</a>
+      <a href="#">Gift Cards</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Shade Matching</a>
+      <a href="#">How To Apply</a>
+      <a href="#">Care Guide</a>
+      <a href="#">FAQs</a>
+      <a href="#">Track Your Order</a>
+      <a href="#">Returns & Exchanges</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">Our Story</a>
+      <a href="#">Ethical Sourcing</a>
+      <a href="#">Stockists</a>
+      <a href="#">Press</a>
+      <a href="#" id="contact">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 The Mane Brand. All rights reserved.</p>
+    <p>Made with love in the UK 🇬🇧</p>
+  </div>
+</footer>
+
+<script>
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+function handleNewsletter(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.newsletter-btn');
+  btn.textContent = '✓ Subscribed!';
+  btn.style.background = '#4a7c59';
+  setTimeout(() => {
+    btn.textContent = 'Subscribe';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
