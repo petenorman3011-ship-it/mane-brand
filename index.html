@@ -31,6 +31,10 @@
       height: 72px;
     }
     .nav-logo img { height: 48px; object-fit: contain; }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .nav-logo-text .the { font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--taupe-dark); }
+    .nav-logo-text .mane { font-size: 32px; font-weight: 900; letter-spacing: -1px; color: var(--black); font-family: 'Cormorant Garamond', serif; font-style: italic; line-height: 0.9; }
+    .nav-logo-text .brand { font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--taupe-dark); text-align: right; }
     .nav-links { display: flex; align-items: center; gap: 36px; }
     .nav-links a { color: var(--text); text-decoration: none; font-size: 13px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
     .nav-links a:hover { color: var(--taupe); }
@@ -249,7 +253,13 @@
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#" class="nav-logo"><img src="logo.jpg" alt="The Mane Brand"/></a>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-text">
+      <span class="the">The</span>
+      <span class="mane">Mane</span>
+      <span class="brand">Brand</span>
+    </div>
+  </a>
   <div class="nav-links" id="navLinks">
     <a href="#shop">Shop</a>
     <a href="#how">How It Works</a>
@@ -552,7 +562,13 @@
 <footer>
   <div class="footer-grid">
     <div>
-      <div class="footer-logo"><img src="logo.jpg" alt="The Mane Brand"/></div>
+      <div class="footer-logo">
+        <div class="nav-logo-text" style="filter:invert(1);opacity:0.8;">
+          <span class="the">The</span>
+          <span class="mane">Mane</span>
+          <span class="brand">Brand</span>
+        </div>
+      </div>
       <div class="footer-desc">Premium 100% Remy human hair extensions. Ethically sourced, beautifully crafted, delivered to your door.</div>
       <div class="footer-social">
         <a href="#" class="social-btn">📸</a>
